@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engagement Invitation | Sudhakar & Poojitha</title>
+<style>
+:root{--wine:#682b3c;--rose:#b76e79;--gold:#c9a45c;--cream:#fff8ef;--ink:#482b32}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 15%,#f9e7df,transparent 35%),radial-gradient(circle at 85% 80%,#ead6c5,transparent 32%),#f4e9df;font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+.scene{width:min(100%,520px);text-align:center}
+.kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#8c5a58;margin-bottom:18px}
+h1{font-size:clamp(25px,6vw,36px);font-weight:400;margin:0 0 8px;color:var(--wine)}
+.hint{font:13px Arial,sans-serif;color:#8a6c69;margin:0 0 28px}
+.envelope-wrap{height:330px;display:grid;place-items:center;perspective:1100px}
+.envelope{position:relative;width:min(88vw,390px);height:245px;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 18px 18px #6c3d3b24);transition:transform .25s}
+.envelope:hover{transform:translateY(-3px)}
+.back{position:absolute;inset:0;background:#8c4351;border-radius:7px}
+.letter{position:absolute;left:8%;width:84%;height:90%;bottom:5%;padding:24px 18px 15px;background:var(--cream);border:1px solid #e7d3b4;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform 1s cubic-bezier(.2,.75,.2,1),opacity .6s;box-shadow:0 2px 9px #45212a18}
+.letter .tiny{font:10px Arial,sans-serif;letter-spacing:.2em;color:#a37b4b;text-transform:uppercase}
+.letter strong{font-size:clamp(21px,5vw,29px);font-weight:400;color:var(--wine);margin:12px 0 5px}
+.letter span{font-size:13px;color:#87696a}
+.front{position:absolute;inset:0;z-index:3;background:#a95766;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:7px}
+.flap{position:absolute;inset:0 0 auto;height:60%;z-index:4;background:#bd7880;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s ease;filter:brightness(.98)}
+.seal{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f0d99d,#b68b45 70%);color:#fff8e8;font-size:21px;border:2px solid #f4dfb2;box-shadow:0 3px 8px #57263240;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateY(-125px);transition-delay:.35s}
+.open .seal{opacity:0}
+.open .front{opacity:.18;transition:opacity .5s}
+.invite{margin:8px auto 0;max-height:0;opacity:0;overflow:hidden;transform:translateY(12px);transition:all .8s ease}
+.opened .invite{max-height:620px;opacity:1;transform:none;transition-delay:1s}
+.card{background:rgba(255,250,244,.94);border:1px solid #d9bd8a;outline:5px solid rgba(255,250,244,.45);padding:30px 24px 26px;box-shadow:0 15px 35px #673b3b18;position:relative}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:18px}
+.card:before{top:12px;left:16px}.card:after{bottom:12px;right:16px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9b7650}
+.couple-art{width:150px;height:116px;margin:8px auto 0;display:block;overflow:visible}\n.couple-art path,.couple-art circle{fill:none;stroke:#a77b50;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}\n.couple-art .accent{stroke:#bd8e50;stroke-width:1.25}\n.card h2{font-weight:400;font-size:clamp(27px,7vw,40px);line-height:1.12;color:var(--wine);margin:15px 0}
+.amp{font-style:italic;color:var(--gold);font-size:25px}
+.message{font-size:15px;line-height:1.7;margin:12px auto;color:#6c4b4c}
+.rule{width:70px;height:1px;background:var(--gold);margin:18px auto}
+.details{font-size:15px;line-height:1.8}
+.details b{font-weight:400;color:var(--wine)}
+.foot{font-style:italic;font-size:14px;color:#896b62;margin-top:17px}
+.replay{margin-top:20px;border:1px solid #b98b69;background:transparent;color:#79505a;padding:10px 17px;border-radius:30px;font:12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="kicker">A special celebration</div>
+  <h1>You're Invited</h1>
+  <p class="hint" id="hint">Tap the envelope to open your invitation</p>
+  <div class="envelope-wrap">
+    <button class="envelope" id="envelope" aria-label="Open engagement invitation" aria-expanded="false">
+      <div class="back"></div>
+      <div class="letter"><div class="tiny">Together with our families</div><strong>Engagement</strong><span>A celebration of love</span></div>
+      <div class="front"></div><div class="flap"></div><div class="seal">S&nbsp;♡&nbsp;P</div>
+    </button>
+  </div>
+  <section class="invite" id="invite" aria-live="polite">
+    <div class="card">
+      <div class="eyebrow">With the blessings of our families</div>
+      <h2>Sudhakar<br><span class="amp">&</span><br>Poojitha</h2>
+      <div class="rule"></div>
+      <div class="eyebrow">Request the pleasure of your company</div>
+      <p class="message">As we celebrate the beginning of our journey together, your presence and blessings will make our special day even more memorable.</p>
+      <div class="rule"></div>
+      <div class="details">
+        <b>Engagement Ceremony</b><br>
+        <b>Venue:</b> Thakkelapadu, near Nandigama<br>
+        <b>Time:</b> 11:00 AM<br>
+        <b>Followed by lunch</b>
+      </div>
+      <p class="foot">We look forward to celebrating with you!</p>
+    </div>
+    <button class="replay" id="replay">Close invitation</button>
+  </section>
+</main>
+<script>
+const scene=document.getElementById('scene');
+const envelope=document.getElementById('envelope');
+const invite=document.getElementById('invite');
+const hint=document.getElementById('hint');
+function openCard(){scene.classList.add('open','opened');envelope.setAttribute('aria-expanded','true');hint.textContent='Your invitation is inside';}
+function closeCard(){scene.classList.remove('open','opened');envelope.setAttribute('aria-expanded','false');hint.textContent='Tap the envelope to open your invitation';}
+envelope.addEventListener('click',openCard);
+document.getElementById('replay').addEventListener('click',closeCard);
+</script>
+</body>
+</html>
